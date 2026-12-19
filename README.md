@@ -2,7 +2,7 @@
 
 Extract voice & dialogue audio from **Genshin Impact**, **Honkai: Star Rail**, **Zenless Zone Zero** and **Arknights: Endfield** — with original filenames restored, optional dialogue text (`.txt` next to each clip), and a fully portable Python environment.
 
-![version](https://img.shields.io/badge/version-2026.11.8-blue)
+![version](https://img.shields.io/badge/version-2026.12.20-blue)
 ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
 ![python](https://img.shields.io/badge/python-3.11%20bundled-informational)
 ![license](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey)
@@ -10,6 +10,14 @@ Extract voice & dialogue audio from **Genshin Impact**, **Honkai: Star Rail**, *
 **Author:** [@sshd-123](https://github.com/sshd-123) · **Based on** [AnimeWwise](https://github.com/Escartem/AnimeWwise) by [@Escartem](https://github.com/Escartem)
 
 ![screenshot](https://github.com/user-attachments/assets/ce2c8b19-82a2-42fc-a149-ed9ffbb7c54b)
+
+## UI presets
+
+Three interface presets are included. **Classic** is the default and keeps the original Qt look and native QMessageBox prompts. **Blue Archive** is the in-window Qt Widgets restyle. **Blue Archive Electron** opens the Blue Archive interface in a bundled Electron window using `electron/` and `tools/electron/electron.exe`. Switch presets from the tabs directly under the welcome title on the Config page. The selected preset is saved as `ui_preset` in `config.json` (`classic`, `blue_archive`, or `blue_archive_electron`) and restored on the next launch; existing config files without the key stay on Classic.
+
+The Blue Archive preset is an optional blue-and-white Qt Widgets adaptation: navy/cyan palette, sharper high-DPI brand logo on a slanted plaque, bold navigation tabs, navy/yellow section tags, translucent light panels, a calm moving geometric backdrop with a small pointer halo and gentle parallax, and a tiny, softly eased local click glow (one soft aqua bloom and one fine broken ring; no scattered particles). The mouse cursor is always the operating system's own arrow, hand or I-beam. Information, warning and error messages appear as dismissible in-window cards instead of system message boxes; confirmations stay inside the window and keep their original Yes/No meaning, defaults and keyboard choices. Motion, backdrop and click effects stop under the system's reduced-motion setting (or `ANIMEWWISE_REDUCE_MOTION=1`). Both Chinese and English switch normally without losing the selected preset. Extraction, filename restoration, dialogue matching and their inputs/outputs are unchanged, and the independent Timbre Separator tool keeps its original interface. See [UI preset implementation and verification notes](docs/UI_PRESETS_20261219.md).
+
+**Blue Archive Electron** uses the full Electron renderer included in `electron/` (Chromium window) with the same blue-and-white styling and native window controls. If the bundled runtime is missing or disabled (for example `ANIMEWWISE_ELECTRON_DISABLE=1`), the program falls back to the in-window Blue Archive preset. See [Electron UI notes](docs/ELECTRON_UI_20261219.md).
 
 ---
 
@@ -28,7 +36,7 @@ A `.map` is what turns meaningless hash filenames into real paths. A plain map c
 | Category folders for filtering (Genshin: `Dialog` / `Fetter` / `AnimatorEvent` / `Card` / …) | ❌ | ✅ |
 | Self-check before shipping | ❌ | ✅ the builder refuses to emit a map that misses dataset paths |
 
-**Result on the current versions:** Genshin 860,656 entries (99.6 % of the installed voice files), Star Rail 1,072,707 entries **plus** 5,764 named bank files — of which **3,011 are character battle voice covering 116 characters** (`voicbank\Ev_vo_avatar_atk_cast_feixiao.wem`, `voicbank\Ev_vo_avatar_skill_cast01_castorice_…`, …).
+**Result on the current versions:** Genshin 882,384 entries (4 languages, category folders), Star Rail 1,367,645 entries (6 languages, bank naming embedded), Zenless Zone Zero 312,325 entries (4 languages).
 
 A map is self-contained: **one `.map` file is all you copy.** The optional `<map>.banks.tsv` next to it is just a readable copy of the bank table.
 
@@ -56,6 +64,15 @@ file; the old map/program is never touched until the new file is complete and ve
 reports and what the next update check compares against.
 
 ---
+
+## What's new — 2026.12.20
+
+### New
+
+- **Blue Archive style UI presets.** Choose Classic, Blue Archive (in-window Qt), or Blue Archive Electron from the preset tabs on the Config page; the chosen preset is saved in `config.json`.
+- **Adaptive UI.** The main window and dialogs resize and reflow for smaller/larger windows and high-DPI displays.
+- **Zenless Zone Zero TSV build fixed.** Building the ZZZ dialogue TSV now completes correctly and its output can be used by the dialogue/speaker lookup.
+- **Updated maps:** Genshin Impact 7.3 (`hk4e_7.3.map`, 882,384 entries), Honkai: Star Rail 4.7 (`hkrpg_4.7.map`, 1,367,645 entries), Zenless Zone Zero 3.4.0 (`nap_3.4.0.map`, 312,325 entries).
 
 ## What's new — 2026.11.8
 
@@ -145,16 +162,12 @@ reports and what the next update check compares against.
 
 | Map | Version | Notes |
 |---|---|---|
-| `hk4e_7.2.map` | 7.2 | 860,656 entries, category folders |
-| `hkrpg_4.6.map` | 4.6 | 1,072,707 entries, **bank table embedded** (262,903 B) |
-| `hkrpg_4.6.banks.tsv` | — | optional readable copy of the bank table |
-| `nap_3.3.0.map` | 3.3.0 | |
+| `hk4e_7.3.map` | 7.3 | 882,384 entries, category folders |
+| `hkrpg_4.7.map` | 4.7 | 1,367,645 entries, bank naming embedded |
+| `nap_3.4.0.map` | 3.4.0 | 312,325 entries |
 | `beyond.map` | 1.3 | |
 
-The Star Rail table gained **1,843 events** the game builds at runtime from templates
-(`Ev_vo_avatar_turn_begin_{0}` …), which brings the in-battle triggers — turn begin, advantage,
-high threat, heal, buff, revive, ultra ready, light hit, standby — into the names. The Genshin map
-uses the deletion list as an extra name source (**+572** entries that used to be placeholders).
+Star Rail maps keep the embedded bank naming table, and Genshin maps keep category folders and the deletion-list names.
 
 ---
 
@@ -162,18 +175,18 @@ uses the deletion list as an extra name source (**+572** entries that used to be
 
 | Game | Map version | Dialogue text | Notes |
 |------|-------------|---------------|-------|
-| **Genshin Impact** | **7.2** | ✅ direct mapping | all 4 languages, category folders |
-| **Honkai: Star Rail** | **4.6** | ✅ direct mapping | all 4 languages, bank audio named |
-| **Zenless Zone Zero** | **3.3.0** | ✅ direct + TSV | CHS / EN / JP / KR |
+| **Genshin Impact** | **7.3** | ✅ direct mapping | all 4 languages, category folders |
+| **Honkai: Star Rail** | **4.7** | ✅ direct mapping | 6 languages, bank audio named |
+| **Zenless Zone Zero** | **3.4.0** | ✅ direct + TSV | CHS / EN / JP / KR |
 | **Arknights: Endfield** | 1.3 | ❌ | VFS-based storage |
 
 ---
 
 ## Quick start — build first, then run
 
-The download is **small on purpose**. It contains the program and the bundled helper
-tools (~200 MB), but **not** the Python runtime, the datasets, the ASR models or the
-maps. Those are built or fetched on your own machine the first time you use it. Expect
+The download contains the program, the bundled helper tools and Electron runtime (~460 MB),
+the release maps and the ASR models. It does **not** include the Python runtime or the game
+datasets; those are installed or downloaded on your machine the first time you use it. Expect
 the folder to grow to roughly 15–20 GB once everything is in place.
 
 ### Step 1 — build the environment (one time per computer)
@@ -325,7 +338,11 @@ and adapt for non-commercial use, with attribution and share-alike.
 
 从**原神**、**崩坏：星穹铁道**、**绝区零**、**明日方舟：终末地**中提取语音与台词音频：还原原始文件名、可选生成台词 `.txt`、内置便携 Python 环境，**无需安装任何东西**。
 
-**版本 2026.11.8** · 作者 [@sshd-123](https://github.com/sshd-123) · 基于 [@Escartem](https://github.com/Escartem) 的 [AnimeWwise](https://github.com/Escartem/AnimeWwise)
+**版本 2026.12.20** · 作者 [@sshd-123](https://github.com/sshd-123) · 基于 [@Escartem](https://github.com/Escartem) 的 [AnimeWwise](https://github.com/Escartem/AnimeWwise)
+
+## 界面预设
+
+提供三种界面预设：**经典（Classic）**、**蔚蓝档案（Blue Archive，窗口内 Qt 重绘）**、**蔚蓝档案 Electron**。在「配置」页欢迎标题下方的预设标签切换，选择保存在 `config.json` 的 `ui_preset`。Electron 预设使用随包的 `electron/` 与 `tools/electron/electron.exe`；若运行时缺失或被禁用，会回退到窗口内的蔚蓝档案预设。
 
 ## ⚠️ 请使用自制 map（强烈建议）
 
@@ -339,7 +356,7 @@ map 决定哈希文件名能否还原成真实路径。普通 map 只能命名"�
 - **分类目录**（原神：`Dialog` / `Fetter` / `AnimatorEvent` / `Card` 等，便于筛选）
 - **发布前自检**：漏读数据集路径时构建器会拒绝产出
 
-当前版本实测：原神 **860,656** 条（覆盖装机的 99.6%），崩铁 **1,072,707** 条，另有 **5,764** 个 bank 文件被命名，其中 **3,011 个是角色战斗语音、覆盖 116 个角色**。
+当前版本实测：原神 **882,384** 条（4 语言，带分类目录），崩铁 **1,367,645** 条（6 语言，bank 命名内嵌），绝区零 **312,325** 条（4 语言）。
 
 map 是自包含的：**只需要复制一个 `.map` 文件**；旁边的 `.banks.tsv` 只是给人看的副本。
 
@@ -359,6 +376,15 @@ map 是自包含的：**只需要复制一个 `.map` 文件**；旁边的 `.bank
 
 **发布新版本时**：先把 `app_version.json` 里的 `"version"` 改成与该次 release tag 相同的版本号，再打包。
 程序显示的版本和下次启动的更新检查都读取这个文件。
+
+## 更新内容（2026.12.20）
+
+### 新增
+
+- **蔚蓝档案风格 UI 预设**：可在「配置」页切换经典、蔚蓝档案（窗口内 Qt 重绘）、蔚蓝档案 Electron（随包 Electron 窗口）三种预设，选择会保存到 `config.json` 的 `ui_preset`。
+- **界面自适应**：主窗口与对话框会随窗口大小、分辨率和高 DPI 自动调整布局。
+- **修复绝区零 TSV 构建问题**：绝区零台词 TSV 现在可正常构建，并可供「通过台词查找说话人」等工具使用。
+- **地图更新**：原神 7.3（`hk4e_7.3.map`，882,384 条）、崩坏：星穹铁道 4.7（`hkrpg_4.7.map`，1,367,645 条）、绝区零 3.4.0（`nap_3.4.0.map`，312,325 条）。
 
 ## 更新内容（2026.11.8）
 
@@ -423,30 +449,27 @@ map 是自包含的：**只需要复制一个 `.map` 文件**；旁边的 `.bank
 
 | 地图 | 版本 | 说明 |
 |---|---|---|
-| `hk4e_7.2.map` | 7.2 | 860,656 条，带分类目录 |
-| `hkrpg_4.6.map` | 4.6 | 1,072,707 条，**内嵌 bank 命名表**（262,903 B）|
-| `hkrpg_4.6.banks.tsv` | — | 命名表的可选可读副本 |
-| `nap_3.3.0.map` | 3.3.0 | |
+| `hk4e_7.3.map` | 7.3 | 882,384 条，带分类目录 |
+| `hkrpg_4.7.map` | 4.7 | 1,367,645 条，内嵌 bank 命名表 |
+| `nap_3.4.0.map` | 3.4.0 | 312,325 条 |
 | `beyond.map` | 1.3 | |
 
-崩铁命名表补回了游戏运行时用模板拼出的 **1,843 个事件名**（`Ev_vo_avatar_turn_begin_{0}` …），
-使回合开始、优势、高威胁、治疗、增益、复活、大招就绪、轻击、待机等战斗触发进入命名；
-原神地图新增删除清单作为名字来源（**+572 条**，此前会退化为占位符）。
+崩铁 map 保留内嵌的 bank 命名表；原神 map 保留分类目录与删除清单名字来源。
 
 ## 支持的游戏
 
 | 游戏 | map 版本 | 台词匹配 |
 |---|---|---|
-| **原神** | **7.2** | ✅ 直接映射（4 语言，带分类目录）|
-| **崩坏：星穹铁道** | **4.6** | ✅ 直接映射（4 语言，bank 音频可命名）|
-| **绝区零** | **3.3.0** | ✅ 直接映射 + TSV（中英日韩）|
+| **原神** | **7.3** | ✅ 直接映射（4 语言，带分类目录）|
+| **崩坏：星穹铁道** | **4.7** | ✅ 直接映射（6 语言，bank 音频可命名）|
+| **绝区零** | **3.4.0** | ✅ 直接映射 + TSV（中英日韩）|
 | **明日方舟：终末地** | 1.3 | ❌（VFS 存储）|
 
 ## 快速开始 —— 先构建，再运行
 
-**下载包是有意做小的**：里面只有程序本体与内置工具（约 200 MB），
-**不包含** Python 运行时、数据集、ASR 模型和 map。这些东西会在你自己的电脑上
-第一次使用时构建或下载，全部就位后目录会长到约 **15–20 GB**。
+**下载包包含**程序本体、内置工具与 Electron 运行时（约 460 MB）、随包 map 和 ASR 模型，
+**不包含** Python 运行时和游戏数据集；这些会在你自己的电脑上第一次使用时安装或下载，
+全部就位后目录会长到约 **15–20 GB**。
 
 ### 第 1 步 —— 构建环境（每台电脑一次）
 
